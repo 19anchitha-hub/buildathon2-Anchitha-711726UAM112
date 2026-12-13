@@ -25,7 +25,7 @@ Open http://127.0.0.1:8000 in your browser.
 
 ## 📸 Screenshot
 
-![RainRelay Screenshot](screenshot.png)
+![RainRelay Screenshot](screenshot.png.png)
 ## 🧠 What I learned
 - Creating web applications using Flask.
 - Working with Python lists and dictionaries.

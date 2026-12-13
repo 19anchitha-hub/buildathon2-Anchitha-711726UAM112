@@ -25,7 +25,7 @@ The application will open in your browser.
 
 ## 📸 Screenshot
 
-![Task Manager Screenshot](screenshot.png)
+![Task Manager Screenshot](Screenshot.png)
 
 ## 🧠 What I learned
 - Creating applications using Streamlit.
