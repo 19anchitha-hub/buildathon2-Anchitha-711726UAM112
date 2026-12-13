@@ -1,7 +1,6 @@
 """
 My Buildathon 2 project (Flask)
-TODO: change this line to your project name
-
+RainRelay - Community Umbrella Sharing System
 Run (terminal inside the project-flask folder):
     python app.py
 Then open http://127.0.0.1:8000   (Ctrl+C to stop)
@@ -19,23 +18,32 @@ app = Flask(__name__)
 
 # ---------- Data ----------
 # A simple list instead of a database. It's emptied when the server restarts, which is fine for today.
-# TODO: rename it and store what your app needs (dicts are handy: {"name": ..., "rating": ...})
-items = []
+umbrellas = [
+    {"id": 1, "location": "College Library", "status": "Available"},
+    {"id": 2, "location": "Main Entrance", "status": "Available"},
+    {"id": 3, "location": "Canteen", "status": "Available"}
+]
 
 
 # ---------- Pages ----------
 @app.route("/")
 def home():
+    # TODO: rename it and store what your app needs
+    
     # TODO: pass whatever your page needs to show
-    return render_template("index.html", items=items)
-
+    return render_template("index.html", umbrellas=umbrellas)
 
 @app.route("/add", methods=["POST"])
 def add():
     # The form's <input name="item"> arrives here
     item = request.form.get("item", "").strip()
     if item:
-        items.append(item)
+        umbrellas.append({
+        "id": len(umbrellas) + 1,
+        "location": item,
+        "status": "Available"
+    })
+
     return redirect(url_for("home"))   # go back to the home page
 
 
@@ -48,7 +56,22 @@ def about():
 # @app.route("/stats")
 # def stats():
 #     return render_template("stats.html", ...)
-
+@app.route("/borrow/<int:umbrella_id>")
+def borrow(umbrella_id):
+    for umbrella in umbrellas:
+        if umbrella["id"] == umbrella_id:
+            if umbrella["status"] == "Available":
+                umbrella["status"] = "Borrowed"
+            break
+    return redirect(url_for("home"))
+@app.route("/return/<int:umbrella_id>")
+def return_umbrella(umbrella_id):
+    for umbrella in umbrellas:
+        if umbrella["id"] == umbrella_id:
+            if umbrella["status"] == "Borrowed":
+                umbrella["status"] = "Available"
+            break
+    return redirect(url_for("home"))
 
 if __name__ == "__main__":
     app.run(debug=True, port=8000)
