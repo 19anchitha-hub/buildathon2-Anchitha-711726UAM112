@@ -13,7 +13,7 @@ import streamlit as st
 # ---------- 1. Page setup ----------
 # TODO: your app's name and an emoji
 st.set_page_config(page_title="My Project", page_icon="🚀")
-
+st.set_page_config(page_title="Task Manager", page_icon="📝")
 
 # ---------- 2. Memory (session_state) ----------
 # Everything your app must REMEMBER between clicks goes here.
@@ -21,23 +21,26 @@ st.set_page_config(page_title="My Project", page_icon="🚀")
 # TODO: add what your app needs, e.g. st.session_state.score = 0
 if "entries" not in st.session_state:
     st.session_state.entries = []
-
+if "completed" not in st.session_state:
+    st.session_state.completed = 0
 
 # ---------- 3. Sidebar (optional) ----------
 with st.sidebar:
     st.header("About")
     st.write("TODO: one line about your app, and your name")
+    st.write("Manage your daily tasks easily.")
+    st.write("Created by: Anchitha")
 
 
 # ---------- 4. Title ----------
 st.title("🚀 My Project")
 st.caption("TODO: say in one sentence what your app does")
-
+st.subheader("Add Your Daily Tasks")
 
 # ---------- 5. Inputs ----------
 # TODO: replace with your inputs (text_input, number_input, selectbox, slider...)
 text = st.text_input("Type something")
-
+priority = st.selectbox("Select Priority", ["High", "Medium", "Low"])
 
 # ---------- 6. Action + logic ----------
 # TODO: replace with what should happen when the user clicks
@@ -47,7 +50,8 @@ if st.button("Add"):
         st.success(f"Added: {text}")
     else:
         st.warning("Please type something first.")
-
+if st.button("Show Total Tasks"):
+    st.metric("Total Tasks", len(st.session_state.entries))
 
 # ---------- 7. Output ----------
 # TODO: show your results: st.write, st.metric, st.table, st.bar_chart...
@@ -57,3 +61,5 @@ if st.session_state.entries:
         st.write(f"{number}. {item}")
 else:
     st.info("Nothing yet. Add something above!")
+st.divider()
+st.write("Thank you for using Task Manager!")
