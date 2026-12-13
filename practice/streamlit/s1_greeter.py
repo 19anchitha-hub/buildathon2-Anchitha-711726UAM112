@@ -21,6 +21,7 @@ language = st.selectbox("Language", list(greetings.keys()))
 if st.button("Greet me"):
     if name:
         st.success(f"{greetings[language]}, {name}! 🙏")
+        st.balloons()
     else:
         st.warning("Please type your name first.")
 # Type the code from the guide here (start with: import streamlit as st).
